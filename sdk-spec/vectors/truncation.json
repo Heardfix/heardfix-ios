@@ -1,0 +1,83 @@
+{
+  "rule": "An SDK cuts a diagnostic text over its limit (limits.json) to its first characters followed by [truncated], the limit in all, counting Unicode code points. The back office keeps a text within its limit as received. A text is `repeat` written `times` times, followed by `then`.",
+  "cases": [
+    {
+      "name": "keeps a message at its limit",
+      "field": "message",
+      "input": {
+        "repeat": "a",
+        "times": 2000
+      },
+      "expected": {
+        "repeat": "a",
+        "times": 2000
+      }
+    },
+    {
+      "name": "cuts a message one character over its limit",
+      "field": "message",
+      "input": {
+        "repeat": "a",
+        "times": 2001
+      },
+      "expected": {
+        "repeat": "a",
+        "times": 1989,
+        "then": "[truncated]"
+      }
+    },
+    {
+      "name": "counts an emoji as one character",
+      "field": "message",
+      "input": {
+        "repeat": "😀",
+        "times": 2001
+      },
+      "expected": {
+        "repeat": "😀",
+        "times": 1989,
+        "then": "[truncated]"
+      }
+    },
+    {
+      "name": "counts a letter and its combining accent as two characters",
+      "field": "message",
+      "input": {
+        "repeat": "é",
+        "times": 1001
+      },
+      "expected": {
+        "repeat": "é",
+        "times": 994,
+        "then": "e[truncated]"
+      }
+    },
+    {
+      "name": "keeps a stack trace at its limit",
+      "field": "stacktrace",
+      "input": {
+        "repeat": "#0 ",
+        "times": 6666,
+        "then": "ab"
+      },
+      "expected": {
+        "repeat": "#0 ",
+        "times": 6666,
+        "then": "ab"
+      }
+    },
+    {
+      "name": "cuts a stack trace over its limit",
+      "field": "stacktrace",
+      "input": {
+        "repeat": "#0 ",
+        "times": 7000
+      },
+      "expected": {
+        "repeat": "#0 ",
+        "times": 6663,
+        "then": "[truncated]"
+      }
+    }
+  ]
+}

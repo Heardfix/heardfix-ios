@@ -1,0 +1,37 @@
+{
+  "rule": "The tokens an app may give a native SDK so that its screens look like the app. Every token is optional: one left out keeps the look of the platform. A color is `#RRGGBB`, given for the light and for the dark appearance. The font family is one the app registered. The corner radius rounds the corners the platform lets an app change, in density independent pixels: dp on Android, points on iOS. Each SDK guide says which a token covers on its platform.",
+  "colors": {
+    "primary": "The buttons, the switches and the chosen kind",
+    "on_primary": "The texts and icons on primary",
+    "background": "The background of the screens",
+    "surface": "The fields, the cards and the sheets, or the rows of a form",
+    "on_surface": "The texts",
+    "on_surface_variant": "The secondary texts: hints, help, attached information",
+    "outline": "The borders of the fields, or the separators between rows where fields have none",
+    "error": "A refused field, a failed sending"
+  },
+  "example": {
+    "light": {
+      "primary": "#1F6FEB",
+      "on_primary": "#FFFFFF",
+      "background": "#F6F8FA",
+      "surface": "#FFFFFF",
+      "on_surface": "#1F2328",
+      "on_surface_variant": "#59636E",
+      "outline": "#D1D9E0",
+      "error": "#D1242F"
+    },
+    "dark": {
+      "primary": "#4493F8",
+      "on_primary": "#0D1117",
+      "background": "#0D1117",
+      "surface": "#151B23",
+      "on_surface": "#F0F6FC",
+      "on_surface_variant": "#9198A1",
+      "outline": "#3D444D",
+      "error": "#F85149"
+    },
+    "font_family": "Inter",
+    "corner_radius": 12
+  }
+}

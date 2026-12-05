@@ -1,0 +1,54 @@
+{
+  "rule": "How the back office answers the upload of the video of payloads/ios.json, received, by situation: the fake back office of the SDK tests answers the same. `<bytes>` stands for a whole number of bytes. A scenario without `body` leaves the body unchecked.",
+  "scenarios": {
+    "offset": {
+      "when": "HEAD on the video_upload_url, before any chunk",
+      "status": 200,
+      "headers": {
+        "Tus-Resumable": "1.0.0",
+        "Upload-Offset": "0",
+        "Upload-Length": "7340032",
+        "Heardfix-Max-Chunk-Size": "1048576"
+      }
+    },
+    "chunk_added": {
+      "when": "PATCH of the first 16 bytes of an MP4 at offset 0",
+      "status": 204,
+      "headers": {
+        "Tus-Resumable": "1.0.0",
+        "Upload-Offset": "16"
+      }
+    },
+    "offset_conflict": {
+      "when": "PATCH at offset 8 while the back office has no byte",
+      "status": 409,
+      "headers": {
+        "Upload-Offset": "0"
+      }
+    },
+    "without_tus_version": {
+      "when": "PATCH without Tus-Resumable",
+      "status": 412
+    },
+    "chunk_too_large": {
+      "when": "PATCH of a chunk of 1048577 bytes",
+      "status": 413
+    },
+    "wrong_content_type": {
+      "when": "PATCH with Content-Type: application/octet-stream",
+      "status": 415
+    },
+    "not_the_declared_type": {
+      "when": "PATCH at offset 0 of bytes that do not start an MP4",
+      "status": 422
+    },
+    "invalid_signature": {
+      "when": "HEAD on the video_upload_url with its signature changed",
+      "status": 403
+    },
+    "video_deleted": {
+      "when": "HEAD on the video_upload_url once the report is erased",
+      "status": 404
+    }
+  }
+}

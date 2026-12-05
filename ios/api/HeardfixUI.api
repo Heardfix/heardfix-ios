@@ -1,0 +1,144 @@
+@Final class HeardfixUI.Heardfix
+HeardfixUI.Heardfix conforms to Sendable
+@available(iOS 16) @Custom struct HeardfixUI.HeardfixReportRow
+HeardfixUI.HeardfixReportRow conforms to Sendable
+HeardfixUI.HeardfixReportRow conforms to View
+@Custom var HeardfixUI.HeardfixReportRow.body: some SwiftUI.View { get }
+@Custom constructor HeardfixUI.HeardfixReportRow.init() -> HeardfixUI.HeardfixReportRow
+@available(iOS 16) @Custom enum HeardfixUI.HeardfixScreens
+HeardfixUI.HeardfixScreens conforms to Sendable
+@Custom static func HeardfixUI.HeardfixScreens.open(kind: HeardfixCore.ReportKind? = default, withScreenshot: Swift.Bool = default) -> ()
+@Custom static func HeardfixUI.HeardfixScreens.start(appKey: Swift.String?, options: Heardfix.HeardfixOptions = default, theme: HeardfixUI.HeardfixTheme = default, translations: [Swift.String : HeardfixUI.HeardfixStrings] = default, onUpdateApp: (() -> Swift.Void)? = default) -> Heardfix.Heardfix?
+@available(iOS 16) @Custom struct HeardfixUI.HeardfixShakeToggle
+HeardfixUI.HeardfixShakeToggle conforms to Sendable
+HeardfixUI.HeardfixShakeToggle conforms to View
+@Custom var HeardfixUI.HeardfixShakeToggle.body: some SwiftUI.View { get }
+@Custom constructor HeardfixUI.HeardfixShakeToggle.init() -> HeardfixUI.HeardfixShakeToggle
+struct HeardfixUI.HeardfixStrings
+HeardfixUI.HeardfixStrings conforms to Sendable
+struct HeardfixUI.HeardfixStrings.DoneStrings
+HeardfixUI.HeardfixStrings.DoneStrings conforms to Sendable
+var HeardfixUI.HeardfixStrings.DoneStrings.message: Swift.String { get set }
+var HeardfixUI.HeardfixStrings.DoneStrings.title: Swift.String { get set }
+struct HeardfixUI.HeardfixStrings.FormStrings
+HeardfixUI.HeardfixStrings.FormStrings conforms to Sendable
+var HeardfixUI.HeardfixStrings.FormStrings.descriptionError: Swift.String { get set }
+var HeardfixUI.HeardfixStrings.FormStrings.descriptionLabel: Swift.String { get set }
+var HeardfixUI.HeardfixStrings.FormStrings.emailHelper: Swift.String { get set }
+var HeardfixUI.HeardfixStrings.FormStrings.failed: Swift.String { get set }
+var HeardfixUI.HeardfixStrings.FormStrings.formTitle: Swift.String { get set }
+var HeardfixUI.HeardfixStrings.FormStrings.intro: Swift.String { get set }
+var HeardfixUI.HeardfixStrings.FormStrings.kindLabel: Swift.String { get set }
+var HeardfixUI.HeardfixStrings.FormStrings.queued: Swift.String { get set }
+var HeardfixUI.HeardfixStrings.FormStrings.sent: Swift.String { get set }
+struct HeardfixUI.HeardfixStrings.PhotoEditorStrings
+HeardfixUI.HeardfixStrings.PhotoEditorStrings conforms to Sendable
+var HeardfixUI.HeardfixStrings.PhotoEditorStrings.black: Swift.String { get set }
+var HeardfixUI.HeardfixStrings.PhotoEditorStrings.blue: Swift.String { get set }
+var HeardfixUI.HeardfixStrings.PhotoEditorStrings.confirmDiscard: Swift.String { get set }
+var HeardfixUI.HeardfixStrings.PhotoEditorStrings.confirmDiscardTitle: Swift.String { get set }
+var HeardfixUI.HeardfixStrings.PhotoEditorStrings.crop: Swift.String { get set }
+var HeardfixUI.HeardfixStrings.PhotoEditorStrings.cropHint: Swift.String { get set }
+var HeardfixUI.HeardfixStrings.PhotoEditorStrings.discard: Swift.String { get set }
+var HeardfixUI.HeardfixStrings.PhotoEditorStrings.done: Swift.String { get set }
+var HeardfixUI.HeardfixStrings.PhotoEditorStrings.draw: Swift.String { get set }
+var HeardfixUI.HeardfixStrings.PhotoEditorStrings.drawHint: Swift.String { get set }
+var HeardfixUI.HeardfixStrings.PhotoEditorStrings.edit: Swift.String { get set }
+var HeardfixUI.HeardfixStrings.PhotoEditorStrings.erase: Swift.String { get set }
+var HeardfixUI.HeardfixStrings.PhotoEditorStrings.eraseHint: Swift.String { get set }
+var HeardfixUI.HeardfixStrings.PhotoEditorStrings.keepEditing: Swift.String { get set }
+var HeardfixUI.HeardfixStrings.PhotoEditorStrings.mask: Swift.String { get set }
+var HeardfixUI.HeardfixStrings.PhotoEditorStrings.maskHint: Swift.String { get set }
+var HeardfixUI.HeardfixStrings.PhotoEditorStrings.mediumLine: Swift.String { get set }
+var HeardfixUI.HeardfixStrings.PhotoEditorStrings.red: Swift.String { get set }
+var HeardfixUI.HeardfixStrings.PhotoEditorStrings.redo: Swift.String { get set }
+var HeardfixUI.HeardfixStrings.PhotoEditorStrings.reset: Swift.String { get set }
+var HeardfixUI.HeardfixStrings.PhotoEditorStrings.text: Swift.String { get set }
+var HeardfixUI.HeardfixStrings.PhotoEditorStrings.textEntry: Swift.String { get set }
+var HeardfixUI.HeardfixStrings.PhotoEditorStrings.textHint: Swift.String { get set }
+var HeardfixUI.HeardfixStrings.PhotoEditorStrings.thickLine: Swift.String { get set }
+var HeardfixUI.HeardfixStrings.PhotoEditorStrings.thinLine: Swift.String { get set }
+var HeardfixUI.HeardfixStrings.PhotoEditorStrings.undo: Swift.String { get set }
+var HeardfixUI.HeardfixStrings.PhotoEditorStrings.yellow: Swift.String { get set }
+struct HeardfixUI.HeardfixStrings.VideoStrings
+HeardfixUI.HeardfixStrings.VideoStrings conforms to Sendable
+var HeardfixUI.HeardfixStrings.VideoStrings.attached: Swift.String { get set }
+var HeardfixUI.HeardfixStrings.VideoStrings.hint: Swift.String { get set }
+var HeardfixUI.HeardfixStrings.VideoStrings.preparing: (Swift.Int) -> Swift.String { get set }
+var HeardfixUI.HeardfixStrings.VideoStrings.remove: Swift.String { get set }
+var HeardfixUI.HeardfixStrings.VideoStrings.tooLarge: Swift.String { get set }
+var HeardfixUI.HeardfixStrings.VideoStrings.tooLong: Swift.String { get set }
+var HeardfixUI.HeardfixStrings.VideoStrings.unreadable: Swift.String { get set }
+var HeardfixUI.HeardfixStrings.VideoStrings.uploading: Swift.String { get set }
+var HeardfixUI.HeardfixStrings.addFromGallery: Swift.String { get set }
+var HeardfixUI.HeardfixStrings.attachScreenshot: Swift.String { get set }
+var HeardfixUI.HeardfixStrings.attachedInformation: Swift.String { get set }
+var HeardfixUI.HeardfixStrings.attachedInformationHint: Swift.String { get set }
+var HeardfixUI.HeardfixStrings.attachmentsLimits: Swift.String { get set }
+var HeardfixUI.HeardfixStrings.attachmentsSection: Swift.String { get set }
+var HeardfixUI.HeardfixStrings.batteryLabel: Swift.String { get set }
+var HeardfixUI.HeardfixStrings.bugDone: HeardfixUI.HeardfixStrings.DoneStrings { get set }
+var HeardfixUI.HeardfixStrings.bugForm: HeardfixUI.HeardfixStrings.FormStrings { get set }
+var HeardfixUI.HeardfixStrings.close: Swift.String { get set }
+static let HeardfixUI.HeardfixStrings.defaults: [Swift.String : HeardfixUI.HeardfixStrings] { get }
+var HeardfixUI.HeardfixStrings.deviceLabel: Swift.String { get set }
+var HeardfixUI.HeardfixStrings.doneDismiss: Swift.String { get set }
+var HeardfixUI.HeardfixStrings.doneUpdate: Swift.String { get set }
+var HeardfixUI.HeardfixStrings.emailError: Swift.String { get set }
+var HeardfixUI.HeardfixStrings.emailLabel: Swift.String { get set }
+static let HeardfixUI.HeardfixStrings.en: HeardfixUI.HeardfixStrings { get }
+var HeardfixUI.HeardfixStrings.featureDone: HeardfixUI.HeardfixStrings.DoneStrings { get set }
+var HeardfixUI.HeardfixStrings.featureForm: HeardfixUI.HeardfixStrings.FormStrings { get set }
+static func HeardfixUI.HeardfixStrings.forLanguage(_: Swift.String, translations: [Swift.String : HeardfixUI.HeardfixStrings] = default) -> HeardfixUI.HeardfixStrings
+func HeardfixUI.HeardfixStrings.form(for: HeardfixCore.ReportKind) -> HeardfixUI.HeardfixStrings.FormStrings
+static let HeardfixUI.HeardfixStrings.fr: HeardfixUI.HeardfixStrings { get }
+var HeardfixUI.HeardfixStrings.freeMemoryLabel: Swift.String { get set }
+var HeardfixUI.HeardfixStrings.freeStorageLabel: Swift.String { get set }
+var HeardfixUI.HeardfixStrings.installationIdLabel: Swift.String { get set }
+var HeardfixUI.HeardfixStrings.installedLabel: Swift.String { get set }
+var HeardfixUI.HeardfixStrings.languageLabel: Swift.String { get set }
+var HeardfixUI.HeardfixStrings.notAccepted: Swift.String { get set }
+var HeardfixUI.HeardfixStrings.notifyByEmail: Swift.String { get set }
+var HeardfixUI.HeardfixStrings.photo: Swift.String { get set }
+var HeardfixUI.HeardfixStrings.photoEditor: HeardfixUI.HeardfixStrings.PhotoEditorStrings { get set }
+var HeardfixUI.HeardfixStrings.photosLeftOut: (Swift.Int, Swift.Bool) -> Swift.String { get set }
+var HeardfixUI.HeardfixStrings.rateLimited: Swift.String { get set }
+var HeardfixUI.HeardfixStrings.removePhoto: Swift.String { get set }
+var HeardfixUI.HeardfixStrings.reportTileSubtitle: Swift.String { get set }
+var HeardfixUI.HeardfixStrings.reportTileTitle: Swift.String { get set }
+var HeardfixUI.HeardfixStrings.screenshot: Swift.String { get set }
+var HeardfixUI.HeardfixStrings.screenshotNoRoom: Swift.String { get set }
+var HeardfixUI.HeardfixStrings.severalDoneMessage: Swift.String { get set }
+var HeardfixUI.HeardfixStrings.severalDoneTitle: Swift.String { get set }
+var HeardfixUI.HeardfixStrings.shakeSettingDescription: Swift.String { get set }
+var HeardfixUI.HeardfixStrings.shakeSettingTitle: Swift.String { get set }
+var HeardfixUI.HeardfixStrings.shakeTurnedOff: Swift.String { get set }
+var HeardfixUI.HeardfixStrings.stopShakeOffer: Swift.String { get set }
+var HeardfixUI.HeardfixStrings.submit: Swift.String { get set }
+var HeardfixUI.HeardfixStrings.systemLabel: Swift.String { get set }
+var HeardfixUI.HeardfixStrings.technicalLogSummary: (Swift.Int, Swift.Int) -> Swift.String { get set }
+var HeardfixUI.HeardfixStrings.titleError: Swift.String { get set }
+var HeardfixUI.HeardfixStrings.titleLabel: Swift.String { get set }
+var HeardfixUI.HeardfixStrings.tooManyReports: Swift.String { get set }
+var HeardfixUI.HeardfixStrings.updatedLabel: Swift.String { get set }
+var HeardfixUI.HeardfixStrings.versionLabel: Swift.String { get set }
+var HeardfixUI.HeardfixStrings.video: HeardfixUI.HeardfixStrings.VideoStrings { get set }
+var HeardfixUI.HeardfixStrings.viewPhoto: Swift.String { get set }
+@available(iOS 16) struct HeardfixUI.HeardfixTheme
+HeardfixUI.HeardfixTheme conforms to Sendable
+struct HeardfixUI.HeardfixTheme.Colors
+HeardfixUI.HeardfixTheme.Colors conforms to Sendable
+var HeardfixUI.HeardfixTheme.Colors.background: Swift.String? { get set }
+var HeardfixUI.HeardfixTheme.Colors.error: Swift.String? { get set }
+constructor HeardfixUI.HeardfixTheme.Colors.init(primary: Swift.String? = default, onPrimary: Swift.String? = default, background: Swift.String? = default, surface: Swift.String? = default, onSurface: Swift.String? = default, onSurfaceVariant: Swift.String? = default, outline: Swift.String? = default, error: Swift.String? = default) -> HeardfixUI.HeardfixTheme.Colors
+var HeardfixUI.HeardfixTheme.Colors.onPrimary: Swift.String? { get set }
+var HeardfixUI.HeardfixTheme.Colors.onSurface: Swift.String? { get set }
+var HeardfixUI.HeardfixTheme.Colors.onSurfaceVariant: Swift.String? { get set }
+var HeardfixUI.HeardfixTheme.Colors.outline: Swift.String? { get set }
+var HeardfixUI.HeardfixTheme.Colors.primary: Swift.String? { get set }
+var HeardfixUI.HeardfixTheme.Colors.surface: Swift.String? { get set }
+var HeardfixUI.HeardfixTheme.cornerRadius: CoreGraphics.CGFloat? { get set }
+var HeardfixUI.HeardfixTheme.dark: HeardfixUI.HeardfixTheme.Colors { get set }
+var HeardfixUI.HeardfixTheme.fontFamily: Swift.String? { get set }
+constructor HeardfixUI.HeardfixTheme.init(light: HeardfixUI.HeardfixTheme.Colors = default, dark: HeardfixUI.HeardfixTheme.Colors = default, fontFamily: Swift.String? = default, cornerRadius: CoreGraphics.CGFloat? = default) -> HeardfixUI.HeardfixTheme
+var HeardfixUI.HeardfixTheme.light: HeardfixUI.HeardfixTheme.Colors { get set }

@@ -1,0 +1,53 @@
+name: HeardfixExample
+options:
+  bundleIdPrefix: fr.heardfix.example
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+packages:
+  Heardfix:
+    path: ..
+configFiles:
+  Debug: Example.xcconfig
+  Release: Example.xcconfig
+targets:
+  HeardfixExample:
+    type: application
+    platform: iOS
+    sources: [Sources]
+    dependencies:
+      - package: Heardfix
+        product: Heardfix
+      - package: Heardfix
+        product: HeardfixUI
+    info:
+      path: Sources/Info.plist
+      properties:
+        CFBundleDisplayName: Heardfix
+        # Heardfix speaks the languages the app declares.
+        CFBundleLocalizations: [en, fr]
+        UILaunchScreen: {}
+        HeardfixAppKey: $(HEARDFIX_APP_KEY)
+        HeardfixEndpoint: $(HEARDFIX_ENDPOINT)
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: fr.heardfix.example
+        GENERATE_INFOPLIST_FILE: NO
+        SWIFT_VERSION: "6.0"
+  HeardfixExampleUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    dependencies:
+      - target: HeardfixExample
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_VERSION: "6.0"
+schemes:
+  HeardfixExample:
+    build:
+      targets:
+        HeardfixExample: all
+    test:
+      targets: [HeardfixExampleUITests]

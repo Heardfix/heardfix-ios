@@ -1,0 +1,7 @@
+// The key of the app and the back office it sends to: copy
+// Local.xcconfig.example to Local.xcconfig, which git ignores, and fill it.
+// Without a key, Heardfix stays off.
+HEARDFIX_APP_KEY =
+HEARDFIX_ENDPOINT = https:/$()/api.heardfix.fr
+
+#include? "Local.xcconfig"

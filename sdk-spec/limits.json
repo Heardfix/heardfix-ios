@@ -1,0 +1,43 @@
+{
+  "report": {
+    "title_min_length": 3,
+    "title_max_length": 120,
+    "description_max_length": 5000,
+    "email_max_bytes": 254,
+    "max_images": 3,
+    "max_image_bytes": 10485760
+  },
+  "video": {
+    "max_bytes": 41943040,
+    "max_duration_seconds": 180,
+    "default_max_chunk_bytes": 1048576,
+    "request_timeout_seconds": 120
+  },
+  "diagnostics": {
+    "max_logs": 200,
+    "max_errors": 20,
+    "max_sentry_event_ids": 20,
+    "message_max_length": 2000,
+    "stacktrace_max_length": 20000,
+    "truncation_marker": "[truncated]"
+  },
+  "queue": {
+    "max_reports": 10,
+    "max_age_days": 7
+  },
+  "retry": {
+    "first_delay_seconds": 30,
+    "max_delay_seconds": 1800
+  },
+  "sending": {
+    "stalled_after_seconds": 20,
+    "answer_timeout_seconds": 60
+  },
+  "sent_reports": {
+    "max_reports": 100,
+    "retention_months": 13
+  },
+  "shake": {
+    "pause_after_decline_minutes": 10
+  }
+}

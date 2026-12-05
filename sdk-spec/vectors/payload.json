@@ -1,0 +1,50 @@
+{
+  "rule": "An SDK trims the title, the description and the email the user typed, and sends a blank email as null.",
+  "cases": [
+    {
+      "name": "trims the user fields",
+      "input": {
+        "kind": "bug",
+        "title": "  Sound does not start  ",
+        "description": "\n I start a session, no sound. \n",
+        "email": "  marie@example.com  "
+      },
+      "expected": {
+        "kind": "bug",
+        "title": "Sound does not start",
+        "description": "I start a session, no sound.",
+        "email": "marie@example.com"
+      }
+    },
+    {
+      "name": "sends a blank email as null",
+      "input": {
+        "kind": "bug",
+        "title": "Sound does not start",
+        "description": "No sound.",
+        "email": "   "
+      },
+      "expected": {
+        "kind": "bug",
+        "title": "Sound does not start",
+        "description": "No sound.",
+        "email": null
+      }
+    },
+    {
+      "name": "keeps the kind of a suggestion",
+      "input": {
+        "kind": "feature",
+        "title": "Export my sessions",
+        "description": "To a spreadsheet.",
+        "email": ""
+      },
+      "expected": {
+        "kind": "feature",
+        "title": "Export my sessions",
+        "description": "To a spreadsheet.",
+        "email": null
+      }
+    }
+  ]
+}

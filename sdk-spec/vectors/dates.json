@@ -1,0 +1,35 @@
+{
+  "rule": "How an SDK reads a date the SDKs keep on the device: ISO 8601 with its time zone, `Z` or `±HH:MM`, and 0 to 6 digits of fraction, since the Flutter plugin writes the time of the clock in microseconds. `epoch_ms` is the instant in milliseconds since 1970-01-01T00:00:00Z, its fraction cut to the millisecond, never rounded.",
+  "cases": [
+    {
+      "name": "reads a date without fraction",
+      "input": "2026-09-03T08:15:00Z",
+      "epoch_ms": 1788423300000
+    },
+    {
+      "name": "reads a fraction of 3 digits",
+      "input": "2026-09-03T08:15:00.000Z",
+      "epoch_ms": 1788423300000
+    },
+    {
+      "name": "reads the 6 digits of the Flutter plugin, cut to the millisecond",
+      "input": "2026-11-23T14:21:10.387971Z",
+      "epoch_ms": 1795443670387
+    },
+    {
+      "name": "cuts the fraction rather than rounding it",
+      "input": "2026-11-23T14:21:10.999999Z",
+      "epoch_ms": 1795443670999
+    },
+    {
+      "name": "reads a positive offset",
+      "input": "2026-09-03T10:15:00+02:00",
+      "epoch_ms": 1788423300000
+    },
+    {
+      "name": "reads a negative offset with a fraction",
+      "input": "2026-09-03T03:15:00.250-05:00",
+      "epoch_ms": 1788423300250
+    }
+  ]
+}

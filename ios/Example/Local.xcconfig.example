@@ -1,0 +1,6 @@
+// Copy to Local.xcconfig. The key is on the page of the app in the back
+// office. A back office on the Mac of the developer: http:/$()/localhost:8000
+// The demo back office of the web module, npm --prefix web run demo, takes
+// any key: HEARDFIX_APP_KEY = hf_demo, HEARDFIX_ENDPOINT = http:/$()/localhost:8787
+HEARDFIX_APP_KEY = hf_
+HEARDFIX_ENDPOINT = https:/$()/api.heardfix.fr

@@ -1,0 +1,32 @@
+{
+  "id": "b5e7c9d1-2f4a-4b6c-8d0e-1a3c5e7f9b2d",
+  "kind": "feature",
+  "title": "Export my sessions",
+  "description": "I would like to export my sessions to a spreadsheet.",
+  "email": null,
+  "created_at": "2026-09-03T10:15:00+02:00",
+  "trigger": "button",
+  "context": {
+    "app_version": "2.1.0",
+    "platform": "web",
+    "os_version": "macOS",
+    "locale": "fr-FR",
+    "installation_id": "e4f6a8b0-c2d4-4e6f-8a1b-3c5d7e9f1a2b",
+    "browser": "Firefox 132",
+    "page_url": "https://www.example.com/account",
+    "viewport": "1440x900",
+    "app_started_at": "2026-09-03T10:02:00+02:00",
+    "sdk": "web/1.0.0"
+  },
+  "diagnostics": {
+    "logs": [],
+    "errors": [],
+    "sentry_event_ids": [],
+    "crashed_previous_run": null
+  },
+  "video": {
+    "size_bytes": 4194304,
+    "duration_seconds": 42,
+    "mime_type": "video/webm"
+  }
+}

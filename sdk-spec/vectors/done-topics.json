@@ -1,0 +1,904 @@
+{
+  "rule": "What an SDK keeps of the reports the back office received, when it asks about their topics, and which done topics it tells. Ages are counted back from the moment of the test; a `checked_days_ago` of null means never checked. `untold` is what the answer leaves to tell per report; `told_topic_ids` is what the SDK keeps per report once it recorded the answer, before it shows anything.",
+  "cases": [
+    {
+      "name": "asks at most once a day",
+      "stored": {
+        "reports": [
+          {
+            "id": "report-a",
+            "sent_days_ago": 3,
+            "told_topic_ids": []
+          }
+        ],
+        "checked_days_ago": 0
+      },
+      "ids": [
+        "report-a"
+      ],
+      "check_due": false
+    },
+    {
+      "name": "asks again the next day",
+      "stored": {
+        "reports": [
+          {
+            "id": "report-a",
+            "sent_days_ago": 3,
+            "told_topic_ids": []
+          }
+        ],
+        "checked_days_ago": 1
+      },
+      "ids": [
+        "report-a"
+      ],
+      "check_due": true
+    },
+    {
+      "name": "asks the first time",
+      "stored": {
+        "reports": [
+          {
+            "id": "report-a",
+            "sent_days_ago": 3,
+            "told_topic_ids": []
+          }
+        ],
+        "checked_days_ago": null
+      },
+      "ids": [
+        "report-a"
+      ],
+      "check_due": true
+    },
+    {
+      "name": "asks nothing without a report",
+      "stored": {
+        "reports": [],
+        "checked_days_ago": null
+      },
+      "ids": [],
+      "check_due": false
+    },
+    {
+      "name": "forgets a report sent more than 13 months ago",
+      "stored": {
+        "reports": [
+          {
+            "id": "report-a",
+            "sent_days_ago": 400,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-b",
+            "sent_days_ago": 380,
+            "told_topic_ids": []
+          }
+        ],
+        "checked_days_ago": null
+      },
+      "ids": [
+        "report-b"
+      ],
+      "check_due": true
+    },
+    {
+      "name": "keeps the 100 latest reports",
+      "stored": {
+        "reports": [
+          {
+            "id": "report-001",
+            "sent_days_ago": 101,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-002",
+            "sent_days_ago": 100,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-003",
+            "sent_days_ago": 99,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-004",
+            "sent_days_ago": 98,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-005",
+            "sent_days_ago": 97,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-006",
+            "sent_days_ago": 96,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-007",
+            "sent_days_ago": 95,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-008",
+            "sent_days_ago": 94,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-009",
+            "sent_days_ago": 93,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-010",
+            "sent_days_ago": 92,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-011",
+            "sent_days_ago": 91,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-012",
+            "sent_days_ago": 90,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-013",
+            "sent_days_ago": 89,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-014",
+            "sent_days_ago": 88,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-015",
+            "sent_days_ago": 87,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-016",
+            "sent_days_ago": 86,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-017",
+            "sent_days_ago": 85,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-018",
+            "sent_days_ago": 84,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-019",
+            "sent_days_ago": 83,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-020",
+            "sent_days_ago": 82,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-021",
+            "sent_days_ago": 81,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-022",
+            "sent_days_ago": 80,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-023",
+            "sent_days_ago": 79,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-024",
+            "sent_days_ago": 78,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-025",
+            "sent_days_ago": 77,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-026",
+            "sent_days_ago": 76,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-027",
+            "sent_days_ago": 75,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-028",
+            "sent_days_ago": 74,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-029",
+            "sent_days_ago": 73,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-030",
+            "sent_days_ago": 72,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-031",
+            "sent_days_ago": 71,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-032",
+            "sent_days_ago": 70,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-033",
+            "sent_days_ago": 69,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-034",
+            "sent_days_ago": 68,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-035",
+            "sent_days_ago": 67,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-036",
+            "sent_days_ago": 66,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-037",
+            "sent_days_ago": 65,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-038",
+            "sent_days_ago": 64,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-039",
+            "sent_days_ago": 63,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-040",
+            "sent_days_ago": 62,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-041",
+            "sent_days_ago": 61,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-042",
+            "sent_days_ago": 60,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-043",
+            "sent_days_ago": 59,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-044",
+            "sent_days_ago": 58,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-045",
+            "sent_days_ago": 57,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-046",
+            "sent_days_ago": 56,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-047",
+            "sent_days_ago": 55,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-048",
+            "sent_days_ago": 54,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-049",
+            "sent_days_ago": 53,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-050",
+            "sent_days_ago": 52,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-051",
+            "sent_days_ago": 51,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-052",
+            "sent_days_ago": 50,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-053",
+            "sent_days_ago": 49,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-054",
+            "sent_days_ago": 48,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-055",
+            "sent_days_ago": 47,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-056",
+            "sent_days_ago": 46,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-057",
+            "sent_days_ago": 45,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-058",
+            "sent_days_ago": 44,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-059",
+            "sent_days_ago": 43,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-060",
+            "sent_days_ago": 42,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-061",
+            "sent_days_ago": 41,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-062",
+            "sent_days_ago": 40,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-063",
+            "sent_days_ago": 39,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-064",
+            "sent_days_ago": 38,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-065",
+            "sent_days_ago": 37,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-066",
+            "sent_days_ago": 36,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-067",
+            "sent_days_ago": 35,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-068",
+            "sent_days_ago": 34,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-069",
+            "sent_days_ago": 33,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-070",
+            "sent_days_ago": 32,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-071",
+            "sent_days_ago": 31,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-072",
+            "sent_days_ago": 30,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-073",
+            "sent_days_ago": 29,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-074",
+            "sent_days_ago": 28,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-075",
+            "sent_days_ago": 27,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-076",
+            "sent_days_ago": 26,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-077",
+            "sent_days_ago": 25,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-078",
+            "sent_days_ago": 24,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-079",
+            "sent_days_ago": 23,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-080",
+            "sent_days_ago": 22,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-081",
+            "sent_days_ago": 21,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-082",
+            "sent_days_ago": 20,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-083",
+            "sent_days_ago": 19,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-084",
+            "sent_days_ago": 18,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-085",
+            "sent_days_ago": 17,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-086",
+            "sent_days_ago": 16,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-087",
+            "sent_days_ago": 15,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-088",
+            "sent_days_ago": 14,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-089",
+            "sent_days_ago": 13,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-090",
+            "sent_days_ago": 12,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-091",
+            "sent_days_ago": 11,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-092",
+            "sent_days_ago": 10,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-093",
+            "sent_days_ago": 9,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-094",
+            "sent_days_ago": 8,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-095",
+            "sent_days_ago": 7,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-096",
+            "sent_days_ago": 6,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-097",
+            "sent_days_ago": 5,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-098",
+            "sent_days_ago": 4,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-099",
+            "sent_days_ago": 3,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-100",
+            "sent_days_ago": 2,
+            "told_topic_ids": []
+          },
+          {
+            "id": "report-101",
+            "sent_days_ago": 1,
+            "told_topic_ids": []
+          }
+        ],
+        "checked_days_ago": null
+      },
+      "ids": [
+        "report-002",
+        "report-003",
+        "report-004",
+        "report-005",
+        "report-006",
+        "report-007",
+        "report-008",
+        "report-009",
+        "report-010",
+        "report-011",
+        "report-012",
+        "report-013",
+        "report-014",
+        "report-015",
+        "report-016",
+        "report-017",
+        "report-018",
+        "report-019",
+        "report-020",
+        "report-021",
+        "report-022",
+        "report-023",
+        "report-024",
+        "report-025",
+        "report-026",
+        "report-027",
+        "report-028",
+        "report-029",
+        "report-030",
+        "report-031",
+        "report-032",
+        "report-033",
+        "report-034",
+        "report-035",
+        "report-036",
+        "report-037",
+        "report-038",
+        "report-039",
+        "report-040",
+        "report-041",
+        "report-042",
+        "report-043",
+        "report-044",
+        "report-045",
+        "report-046",
+        "report-047",
+        "report-048",
+        "report-049",
+        "report-050",
+        "report-051",
+        "report-052",
+        "report-053",
+        "report-054",
+        "report-055",
+        "report-056",
+        "report-057",
+        "report-058",
+        "report-059",
+        "report-060",
+        "report-061",
+        "report-062",
+        "report-063",
+        "report-064",
+        "report-065",
+        "report-066",
+        "report-067",
+        "report-068",
+        "report-069",
+        "report-070",
+        "report-071",
+        "report-072",
+        "report-073",
+        "report-074",
+        "report-075",
+        "report-076",
+        "report-077",
+        "report-078",
+        "report-079",
+        "report-080",
+        "report-081",
+        "report-082",
+        "report-083",
+        "report-084",
+        "report-085",
+        "report-086",
+        "report-087",
+        "report-088",
+        "report-089",
+        "report-090",
+        "report-091",
+        "report-092",
+        "report-093",
+        "report-094",
+        "report-095",
+        "report-096",
+        "report-097",
+        "report-098",
+        "report-099",
+        "report-100",
+        "report-101"
+      ],
+      "check_due": true
+    },
+    {
+      "name": "leaves every done topic not told yet to tell",
+      "stored": {
+        "reports": [
+          {
+            "id": "report-a",
+            "sent_days_ago": 3,
+            "told_topic_ids": []
+          }
+        ],
+        "checked_days_ago": 1
+      },
+      "ids": [
+        "report-a"
+      ],
+      "check_due": true,
+      "answer": {
+        "reports": {
+          "report-a": {
+            "done_topics": [
+              {
+                "id": 42,
+                "kind": "bug",
+                "title": "Sound does not start after a call",
+                "description": null,
+                "closed_at": "2026-11-20T16:02:00+01:00"
+              },
+              {
+                "id": 43,
+                "kind": "feature",
+                "title": "Export my sessions",
+                "description": "Your sessions export to a spreadsheet.",
+                "closed_at": "2026-11-21T09:30:00+01:00"
+              }
+            ]
+          }
+        },
+        "unknown": []
+      },
+      "untold": {
+        "report-a": [
+          42,
+          43
+        ]
+      },
+      "told_topic_ids": {
+        "report-a": []
+      }
+    },
+    {
+      "name": "skips a done topic of a kind a later back office adds, and tells the others",
+      "stored": {
+        "reports": [
+          {
+            "id": "report-a",
+            "sent_days_ago": 3,
+            "told_topic_ids": []
+          }
+        ],
+        "checked_days_ago": 1
+      },
+      "ids": [
+        "report-a"
+      ],
+      "check_due": true,
+      "answer": {
+        "reports": {
+          "report-a": {
+            "done_topics": [
+              {
+                "id": 42,
+                "kind": "bug",
+                "title": "Sound does not start after a call",
+                "description": null,
+                "closed_at": "2026-11-20T16:02:00+01:00"
+              },
+              {
+                "id": 44,
+                "kind": "question",
+                "title": "How do I export my sessions?",
+                "description": null,
+                "closed_at": "2026-11-21T09:30:00+01:00"
+              }
+            ]
+          }
+        },
+        "unknown": []
+      },
+      "untold": {
+        "report-a": [
+          42
+        ]
+      },
+      "told_topic_ids": {
+        "report-a": []
+      }
+    },
+    {
+      "name": "never tells again a topic another report told",
+      "stored": {
+        "reports": [
+          {
+            "id": "report-a",
+            "sent_days_ago": 5,
+            "told_topic_ids": [
+              42
+            ]
+          },
+          {
+            "id": "report-b",
+            "sent_days_ago": 3,
+            "told_topic_ids": []
+          }
+        ],
+        "checked_days_ago": 1
+      },
+      "ids": [
+        "report-a",
+        "report-b"
+      ],
+      "check_due": true,
+      "answer": {
+        "reports": {
+          "report-b": {
+            "done_topics": [
+              {
+                "id": 42,
+                "kind": "bug",
+                "title": "Sound does not start after a call",
+                "description": null,
+                "closed_at": "2026-11-20T16:02:00+01:00"
+              }
+            ]
+          }
+        },
+        "unknown": []
+      },
+      "untold": {
+        "report-a": [],
+        "report-b": []
+      },
+      "told_topic_ids": {
+        "report-a": [
+          42
+        ],
+        "report-b": [
+          42
+        ]
+      }
+    },
+    {
+      "name": "forgets the ids the back office does not know, and keeps their topics told",
+      "stored": {
+        "reports": [
+          {
+            "id": "report-a",
+            "sent_days_ago": 5,
+            "told_topic_ids": [
+              42
+            ]
+          },
+          {
+            "id": "report-b",
+            "sent_days_ago": 3,
+            "told_topic_ids": []
+          }
+        ],
+        "checked_days_ago": 1
+      },
+      "ids": [
+        "report-a",
+        "report-b"
+      ],
+      "check_due": true,
+      "answer": {
+        "reports": {
+          "report-b": {
+            "done_topics": [
+              {
+                "id": 42,
+                "kind": "bug",
+                "title": "Sound does not start after a call",
+                "description": null,
+                "closed_at": "2026-11-20T16:02:00+01:00"
+              }
+            ]
+          }
+        },
+        "unknown": [
+          "report-a"
+        ]
+      },
+      "untold": {
+        "report-b": []
+      },
+      "told_topic_ids": {
+        "report-b": [
+          42
+        ]
+      }
+    }
+  ]
+}

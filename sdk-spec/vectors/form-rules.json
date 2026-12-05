@@ -1,0 +1,184 @@
+{
+  "rule": "Whether an SDK lets the user send a field, as the back office accepts it. An SDK trims the title and the description before it checks them, and counts their characters in Unicode code points; it counts the email in UTF-8 bytes, and an empty email means none. A value is a text, or a text repeated as in truncation.json.",
+  "cases": [
+    {
+      "name": "accepts a title",
+      "field": "title",
+      "value": "Sound does not start",
+      "valid": true
+    },
+    {
+      "name": "refuses a title of 2 characters once trimmed",
+      "field": "title",
+      "value": "   ab   ",
+      "valid": false
+    },
+    {
+      "name": "accepts a title of 3 characters once trimmed",
+      "field": "title",
+      "value": "  abc  ",
+      "valid": true
+    },
+    {
+      "name": "refuses a title of 2 characters outside the BMP, 4 UTF-16 code units",
+      "field": "title",
+      "value": "😀😀",
+      "valid": false
+    },
+    {
+      "name": "accepts a title of 120 characters outside the BMP",
+      "field": "title",
+      "value": {
+        "repeat": "😀",
+        "times": 120
+      },
+      "valid": true
+    },
+    {
+      "name": "refuses a title of 121 characters outside the BMP",
+      "field": "title",
+      "value": {
+        "repeat": "😀",
+        "times": 121
+      },
+      "valid": false
+    },
+    {
+      "name": "accepts a title of 2 accented letters written in 4 code points",
+      "field": "title",
+      "value": "éé",
+      "valid": true
+    },
+    {
+      "name": "accepts a description",
+      "field": "description",
+      "value": "No sound.",
+      "valid": true
+    },
+    {
+      "name": "refuses a blank description",
+      "field": "description",
+      "value": "   ",
+      "valid": false
+    },
+    {
+      "name": "accepts a description of 5000 characters outside the BMP",
+      "field": "description",
+      "value": {
+        "repeat": "😀",
+        "times": 5000
+      },
+      "valid": true
+    },
+    {
+      "name": "accepts no email",
+      "field": "email",
+      "value": "",
+      "valid": true
+    },
+    {
+      "name": "accepts an email",
+      "field": "email",
+      "value": "marie@example.com",
+      "valid": true
+    },
+    {
+      "name": "accepts an apostrophe and a plus in the local part",
+      "field": "email",
+      "value": "o'neil+tag@example.co.uk",
+      "valid": true
+    },
+    {
+      "name": "accepts an accented local part",
+      "field": "email",
+      "value": "élodie@exemple.fr",
+      "valid": true
+    },
+    {
+      "name": "accepts an accented email of 254 bytes",
+      "field": "email",
+      "value": {
+        "repeat": "a",
+        "times": 240,
+        "then": "é@example.com"
+      },
+      "valid": true
+    },
+    {
+      "name": "refuses an accented email of 255 bytes, 254 characters",
+      "field": "email",
+      "value": {
+        "repeat": "a",
+        "times": 241,
+        "then": "é@example.com"
+      },
+      "valid": false
+    },
+    {
+      "name": "accepts a domain of digits",
+      "field": "email",
+      "value": "marie@123.com",
+      "valid": true
+    },
+    {
+      "name": "refuses an email without domain",
+      "field": "email",
+      "value": "marie@",
+      "valid": false
+    },
+    {
+      "name": "refuses a leading dot",
+      "field": "email",
+      "value": ".marie@example.com",
+      "valid": false
+    },
+    {
+      "name": "refuses a dot before the at sign",
+      "field": "email",
+      "value": "marie.@example.com",
+      "valid": false
+    },
+    {
+      "name": "refuses two dots in a row in the local part",
+      "field": "email",
+      "value": "marie..d@example.com",
+      "valid": false
+    },
+    {
+      "name": "refuses two dots in a row in the domain",
+      "field": "email",
+      "value": "marie@example..com",
+      "valid": false
+    },
+    {
+      "name": "refuses a label starting with a hyphen",
+      "field": "email",
+      "value": "marie@-example.com",
+      "valid": false
+    },
+    {
+      "name": "refuses a label ending with a hyphen",
+      "field": "email",
+      "value": "marie@example-.com",
+      "valid": false
+    },
+    {
+      "name": "refuses an underscore in the domain",
+      "field": "email",
+      "value": "marie@ex_ample.com",
+      "valid": false
+    },
+    {
+      "name": "refuses a comma",
+      "field": "email",
+      "value": "ma,rie@example.com",
+      "valid": false
+    },
+    {
+      "name": "refuses a trailing dot",
+      "field": "email",
+      "value": "marie@example.com.",
+      "valid": false
+    }
+  ]
+}

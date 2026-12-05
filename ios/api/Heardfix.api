@@ -1,0 +1,92 @@
+@Final @Custom class Heardfix.DoneTopicsNotices
+Heardfix.DoneTopicsNotices conforms to Sendable
+@Final @Custom var Heardfix.DoneTopicsNotices.canPresent: () -> Swift.Bool { get set }
+@Final @Custom func Heardfix.DoneTopicsNotices.dismissed() -> ()
+@Final @Custom func Heardfix.DoneTopicsNotices.pause() -> ()
+@Final @Custom var Heardfix.DoneTopicsNotices.present: (([HeardfixCore.DoneTopic]) -> Swift.Void)? { get set }
+@Final @Custom func Heardfix.DoneTopicsNotices.resume() -> ()
+@Final class Heardfix.Heardfix
+Heardfix.Heardfix conforms to Sendable
+@Final func Heardfix.Heardfix.attachedInformation(locale: Swift.String) -> (context: HeardfixCore.DeviceContext, diagnostics: HeardfixCore.Diagnostics)
+@Final @Custom func Heardfix.Heardfix.captureScreen() -> Foundation.Data?
+@Final @Custom func Heardfix.Heardfix.captureScreenImage() -> UIKit.UIImage?
+@Final static let Heardfix.Heardfix.hostedEndpoint: Foundation.URL { get }
+@Final let Heardfix.Heardfix.installationId: Swift.String { get }
+@Final var Heardfix.Heardfix.languageTag: Swift.String { get }
+@Final func Heardfix.Heardfix.log(_: HeardfixCore.LogLevel, _: Swift.String) -> ()
+@Final let Heardfix.Heardfix.notices: Heardfix.DoneTopicsNotices { get }
+@Final @Custom func Heardfix.Heardfix.onShake(_: () -> Swift.Void) -> ()
+@Final func Heardfix.Heardfix.recordError(_: any Swift.Error, stacktrace: Swift.String = default) -> ()
+@Final func Heardfix.Heardfix.recordSentryEventId(_: Swift.String) -> ()
+@Final let Heardfix.Heardfix.shake: HeardfixCore.ShakeGate { get }
+@Final static var Heardfix.Heardfix.shared: Heardfix.Heardfix? { get }
+@Final static func Heardfix.Heardfix.start(appKey: Swift.String?, options: Heardfix.HeardfixOptions = default) -> Heardfix.Heardfix?
+@Final throws func Heardfix.Heardfix.submit(_: HeardfixCore.Report, attachments: [HeardfixCore.ReportAttachment] = default, onProgress: ((Swift.Double) -> Swift.Void)? = default) -> HeardfixCore.SubmissionStatus
+@Final static let Heardfix.Heardfix.version: Swift.String { get }
+struct Heardfix.HeardfixOptions
+Heardfix.HeardfixOptions conforms to Sendable
+enum Heardfix.HeardfixOptions.MaskFields
+Heardfix.HeardfixOptions.MaskFields conforms to Equatable
+Heardfix.HeardfixOptions.MaskFields conforms to Hashable
+Heardfix.HeardfixOptions.MaskFields conforms to Sendable
+enumelement Heardfix.HeardfixOptions.MaskFields.all: (Heardfix.HeardfixOptions.MaskFields.Type) -> Heardfix.HeardfixOptions.MaskFields
+enumelement Heardfix.HeardfixOptions.MaskFields.sensitive: (Heardfix.HeardfixOptions.MaskFields.Type) -> Heardfix.HeardfixOptions.MaskFields
+var Heardfix.HeardfixOptions.authentication: HeardfixCore.Authentication { get set }
+var Heardfix.HeardfixOptions.crashedPreviousRun: (() -> Swift.Bool?)? { get set }
+var Heardfix.HeardfixOptions.debugLogs: Swift.Bool { get set }
+var Heardfix.HeardfixOptions.endpoint: Foundation.URL { get set }
+constructor Heardfix.HeardfixOptions.init(endpoint: Foundation.URL = default, authentication: HeardfixCore.Authentication = default, sdk: Swift.String = default, userEmail: (() async -> Swift.String?)? = default, locale: (() -> Foundation.Locale?)? = default, crashedPreviousRun: (() -> Swift.Bool?)? = default, onInstallationId: ((Swift.String) -> Swift.Void)? = default, debugLogs: Swift.Bool = default, transport: (any HeardfixCore.HTTPTransport)? = default, maskFields: Heardfix.HeardfixOptions.MaskFields = default) -> Heardfix.HeardfixOptions
+var Heardfix.HeardfixOptions.locale: (() -> Foundation.Locale?)? { get set }
+var Heardfix.HeardfixOptions.maskFields: Heardfix.HeardfixOptions.MaskFields { get set }
+var Heardfix.HeardfixOptions.onInstallationId: ((Swift.String) -> Swift.Void)? { get set }
+var Heardfix.HeardfixOptions.sdk: Swift.String { get set }
+var Heardfix.HeardfixOptions.transport: (any HeardfixCore.HTTPTransport)? { get set }
+var Heardfix.HeardfixOptions.userEmail: (() async -> Swift.String?)? { get set }
+@available(iOS 2.0) @ObjC @NonSendable @Custom @Dynamic class Heardfix.UIView
+Heardfix.UIView conforms to CALayerDelegate
+Heardfix.UIView conforms to CVarArg
+Heardfix.UIView conforms to CustomDebugStringConvertible
+Heardfix.UIView conforms to CustomStringConvertible
+Heardfix.UIView conforms to Equatable
+Heardfix.UIView conforms to Hashable
+Heardfix.UIView conforms to NSCoding
+Heardfix.UIView conforms to NSObjectProtocol
+Heardfix.UIView conforms to UIAccessibilityIdentification
+Heardfix.UIView conforms to UIActivityItemsConfigurationProviding
+Heardfix.UIView conforms to UIAppearance
+Heardfix.UIView conforms to UIAppearanceContainer
+Heardfix.UIView conforms to UICoordinateSpace
+Heardfix.UIView conforms to UIDynamicItem
+Heardfix.UIView conforms to UIFocusEnvironment
+Heardfix.UIView conforms to UIFocusItem
+Heardfix.UIView conforms to UIFocusItemContainer
+Heardfix.UIView conforms to UILargeContentViewerItem
+Heardfix.UIView conforms to UIPasteConfigurationSupporting
+Heardfix.UIView conforms to UIPopoverPresentationControllerSourceItem
+Heardfix.UIView conforms to UIResponderStandardEditActions
+Heardfix.UIView conforms to UITraitChangeObservable
+Heardfix.UIView conforms to UITraitEnvironment
+Heardfix.UIView conforms to UIUserActivityRestoring
+@Custom func Heardfix.UIView.heardfixMask() -> ()
+@Custom func Heardfix.UIView.heardfixUnmask() -> ()
+@Final @ObjC class Heardfix.URLSessionTransport
+Heardfix.URLSessionTransport conforms to CVarArg
+Heardfix.URLSessionTransport conforms to CustomDebugStringConvertible
+Heardfix.URLSessionTransport conforms to CustomStringConvertible
+Heardfix.URLSessionTransport conforms to Equatable
+Heardfix.URLSessionTransport conforms to HTTPTransport
+Heardfix.URLSessionTransport conforms to Hashable
+Heardfix.URLSessionTransport conforms to NSObjectProtocol
+Heardfix.URLSessionTransport conforms to Sendable
+Heardfix.URLSessionTransport conforms to URLSessionDataDelegate
+Heardfix.URLSessionTransport conforms to URLSessionDelegate
+Heardfix.URLSessionTransport conforms to URLSessionTaskDelegate
+constructor Heardfix.URLSessionTransport.init(configuration: Foundation.URLSessionConfiguration = default) -> Heardfix.URLSessionTransport
+@Final throws func Heardfix.URLSessionTransport.send(_: HeardfixCore.HTTPRequest, onBytesSent: HeardfixCore.BytesSentListener?) -> HeardfixCore.HTTPResponse
+@Final @ObjC func Heardfix.URLSessionTransport.urlSession(_: Foundation.URLSession, dataTask: Foundation.URLSessionDataTask, didReceive: Foundation.Data) -> ()
+@Final @ObjC func Heardfix.URLSessionTransport.urlSession(_: Foundation.URLSession, dataTask: Foundation.URLSessionDataTask, didReceive: Foundation.URLResponse, completionHandler: (Foundation.URLSession.ResponseDisposition) -> Swift.Void) -> ()
+@Final @ObjC func Heardfix.URLSessionTransport.urlSession(_: Foundation.URLSession, task: Foundation.URLSessionTask, didCompleteWithError: (any Swift.Error)?) -> ()
+@Final @ObjC func Heardfix.URLSessionTransport.urlSession(_: Foundation.URLSession, task: Foundation.URLSessionTask, didSendBodyData: Swift.Int64, totalBytesSent: Swift.Int64, totalBytesExpectedToSend: Swift.Int64) -> ()
+@available(Macosx 10.15) @available(iOS 13.0) @available(tvOS 13.0) @available(watchOS 6.0) @TypeEraser @TypeEraser @OriginallyDefinedIn @OriginallyDefinedIn @OriginallyDefinedIn @OriginallyDefinedIn @Custom protocol Heardfix.View<Self.Body : SwiftUI.View>
+@Custom func Heardfix.View.heardfixMask() -> some SwiftUI.View<Self where Self : SwiftUI.View>
+@Custom func Heardfix.View.heardfixUnmask() -> some SwiftUI.View<Self where Self : SwiftUI.View>

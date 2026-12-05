@@ -1,0 +1,189 @@
+{
+  "rule": "The queue keeps a report, or a video waiting for its upload, 7 days, and at most the 10 latest: `minutes_ago` is when it entered the queue, or when the back office received its report for a video.",
+  "cases": [
+    {
+      "name": "keeps a report queued 7 days ago",
+      "items": "reports",
+      "queued": [
+        {
+          "id": "a",
+          "minutes_ago": 10080
+        }
+      ],
+      "kept": [
+        "a"
+      ]
+    },
+    {
+      "name": "drops a report queued more than 7 days ago",
+      "items": "reports",
+      "queued": [
+        {
+          "id": "a",
+          "minutes_ago": 10081
+        },
+        {
+          "id": "b",
+          "minutes_ago": 1
+        }
+      ],
+      "kept": [
+        "b"
+      ]
+    },
+    {
+      "name": "keeps the 10 latest reports",
+      "items": "reports",
+      "queued": [
+        {
+          "id": "r1",
+          "minutes_ago": 1
+        },
+        {
+          "id": "r2",
+          "minutes_ago": 2
+        },
+        {
+          "id": "r3",
+          "minutes_ago": 3
+        },
+        {
+          "id": "r4",
+          "minutes_ago": 4
+        },
+        {
+          "id": "r5",
+          "minutes_ago": 5
+        },
+        {
+          "id": "r6",
+          "minutes_ago": 6
+        },
+        {
+          "id": "r7",
+          "minutes_ago": 7
+        },
+        {
+          "id": "r8",
+          "minutes_ago": 8
+        },
+        {
+          "id": "r9",
+          "minutes_ago": 9
+        },
+        {
+          "id": "r10",
+          "minutes_ago": 10
+        },
+        {
+          "id": "r11",
+          "minutes_ago": 11
+        }
+      ],
+      "kept": [
+        "r1",
+        "r2",
+        "r3",
+        "r4",
+        "r5",
+        "r6",
+        "r7",
+        "r8",
+        "r9",
+        "r10"
+      ]
+    },
+    {
+      "name": "keeps a video 7 days after its report was received",
+      "items": "videos",
+      "queued": [
+        {
+          "id": "a",
+          "minutes_ago": 10080
+        }
+      ],
+      "kept": [
+        "a"
+      ]
+    },
+    {
+      "name": "drops a video received more than 7 days ago",
+      "items": "videos",
+      "queued": [
+        {
+          "id": "a",
+          "minutes_ago": 10081
+        },
+        {
+          "id": "b",
+          "minutes_ago": 1
+        }
+      ],
+      "kept": [
+        "b"
+      ]
+    },
+    {
+      "name": "keeps the 10 latest videos",
+      "items": "videos",
+      "queued": [
+        {
+          "id": "v1",
+          "minutes_ago": 1
+        },
+        {
+          "id": "v2",
+          "minutes_ago": 2
+        },
+        {
+          "id": "v3",
+          "minutes_ago": 3
+        },
+        {
+          "id": "v4",
+          "minutes_ago": 4
+        },
+        {
+          "id": "v5",
+          "minutes_ago": 5
+        },
+        {
+          "id": "v6",
+          "minutes_ago": 6
+        },
+        {
+          "id": "v7",
+          "minutes_ago": 7
+        },
+        {
+          "id": "v8",
+          "minutes_ago": 8
+        },
+        {
+          "id": "v9",
+          "minutes_ago": 9
+        },
+        {
+          "id": "v10",
+          "minutes_ago": 10
+        },
+        {
+          "id": "v11",
+          "minutes_ago": 11
+        }
+      ],
+      "kept": [
+        "v1",
+        "v2",
+        "v3",
+        "v4",
+        "v5",
+        "v6",
+        "v7",
+        "v8",
+        "v9",
+        "v10"
+      ]
+    }
+  ]
+}

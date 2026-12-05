@@ -1,0 +1,366 @@
+{
+  "rule": "What an SDK with a queue does after each answer: `attempt` counts the earlier failed attempts, a `status` of null is a network error.",
+  "cases": [
+    {
+      "name": "removes a report the back office received",
+      "request": "report",
+      "attempt": 0,
+      "answer": {
+        "status": 201
+      },
+      "expected": {
+        "outcome": "delivered"
+      }
+    },
+    {
+      "name": "removes a report the back office received before",
+      "request": "report",
+      "attempt": 0,
+      "answer": {
+        "status": 200
+      },
+      "expected": {
+        "outcome": "delivered"
+      }
+    },
+    {
+      "name": "retries 30 seconds after a first network error",
+      "request": "report",
+      "attempt": 0,
+      "answer": {
+        "status": null
+      },
+      "expected": {
+        "outcome": "retry",
+        "delay_seconds": 30
+      }
+    },
+    {
+      "name": "doubles the delay at each failed attempt",
+      "request": "report",
+      "attempt": 3,
+      "answer": {
+        "status": 503
+      },
+      "expected": {
+        "outcome": "retry",
+        "delay_seconds": 240
+      }
+    },
+    {
+      "name": "waits 30 minutes at most",
+      "request": "report",
+      "attempt": 10,
+      "answer": {
+        "status": 500
+      },
+      "expected": {
+        "outcome": "retry",
+        "delay_seconds": 1800
+      }
+    },
+    {
+      "name": "keeps a report its authentication got refused",
+      "request": "report",
+      "attempt": 1,
+      "answer": {
+        "status": 401
+      },
+      "expected": {
+        "outcome": "retry",
+        "delay_seconds": 60,
+        "authentication_refused": true
+      }
+    },
+    {
+      "name": "keeps a report its app key got refused",
+      "request": "report",
+      "attempt": 0,
+      "answer": {
+        "status": 403
+      },
+      "expected": {
+        "outcome": "retry",
+        "delay_seconds": 30,
+        "authentication_refused": true
+      }
+    },
+    {
+      "name": "waits the Retry-After of a 429",
+      "request": "report",
+      "attempt": 0,
+      "answer": {
+        "status": 429,
+        "retry_after_seconds": 120
+      },
+      "expected": {
+        "outcome": "retry",
+        "delay_seconds": 120,
+        "rate_limited": true
+      }
+    },
+    {
+      "name": "backs off on a 429 without Retry-After",
+      "request": "report",
+      "attempt": 2,
+      "answer": {
+        "status": 429
+      },
+      "expected": {
+        "outcome": "retry",
+        "delay_seconds": 120,
+        "rate_limited": true
+      }
+    },
+    {
+      "name": "keeps a report whose Retry-After lasts as long as the queue",
+      "request": "report",
+      "attempt": 0,
+      "answer": {
+        "status": 429,
+        "retry_after_seconds": 604800
+      },
+      "expected": {
+        "outcome": "retry",
+        "delay_seconds": 604800,
+        "rate_limited": true
+      }
+    },
+    {
+      "name": "drops a report whose Retry-After outlasts the queue",
+      "request": "report",
+      "attempt": 0,
+      "answer": {
+        "status": 429,
+        "retry_after_seconds": 604801
+      },
+      "expected": {
+        "outcome": "dropped"
+      }
+    },
+    {
+      "name": "keeps a report the reception ceiling of a paid plan holds back",
+      "request": "report",
+      "attempt": 0,
+      "answer": {
+        "status": 429,
+        "retry_after_seconds": 3600,
+        "code": "reception_ceiling"
+      },
+      "expected": {
+        "outcome": "retry",
+        "delay_seconds": 3600,
+        "rate_limited": true,
+        "reception_ceiling": true
+      }
+    },
+    {
+      "name": "drops a report the reception ceiling of the Free plan refuses",
+      "request": "report",
+      "attempt": 0,
+      "answer": {
+        "status": 402,
+        "code": "reception_ceiling"
+      },
+      "expected": {
+        "outcome": "dropped",
+        "reception_ceiling": true
+      }
+    },
+    {
+      "name": "drops a report the storage ceiling refuses",
+      "request": "report",
+      "attempt": 0,
+      "answer": {
+        "status": 402,
+        "code": "storage_ceiling"
+      },
+      "expected": {
+        "outcome": "dropped",
+        "reception_ceiling": true
+      }
+    },
+    {
+      "name": "drops a report of an unknown app key",
+      "request": "report",
+      "attempt": 0,
+      "answer": {
+        "status": 404
+      },
+      "expected": {
+        "outcome": "dropped"
+      }
+    },
+    {
+      "name": "drops a report too large",
+      "request": "report",
+      "attempt": 0,
+      "answer": {
+        "status": 413
+      },
+      "expected": {
+        "outcome": "dropped"
+      }
+    },
+    {
+      "name": "drops an invalid report",
+      "request": "report",
+      "attempt": 0,
+      "answer": {
+        "status": 422
+      },
+      "expected": {
+        "outcome": "dropped"
+      }
+    },
+    {
+      "name": "drops a report on any other 4xx",
+      "request": "report",
+      "attempt": 0,
+      "answer": {
+        "status": 418
+      },
+      "expected": {
+        "outcome": "dropped"
+      }
+    },
+    {
+      "name": "ends the upload of a complete video",
+      "request": "video",
+      "attempt": 0,
+      "answer": {
+        "status": 204
+      },
+      "expected": {
+        "outcome": "delivered"
+      }
+    },
+    {
+      "name": "ends the upload of a video the back office already has",
+      "request": "video",
+      "attempt": 0,
+      "answer": {
+        "status": 200
+      },
+      "expected": {
+        "outcome": "delivered"
+      }
+    },
+    {
+      "name": "resumes a video after a network error",
+      "request": "video",
+      "attempt": 1,
+      "answer": {
+        "status": null
+      },
+      "expected": {
+        "outcome": "retry",
+        "delay_seconds": 60
+      }
+    },
+    {
+      "name": "resumes a video after a 5xx",
+      "request": "video",
+      "attempt": 0,
+      "answer": {
+        "status": 502
+      },
+      "expected": {
+        "outcome": "retry",
+        "delay_seconds": 30
+      }
+    },
+    {
+      "name": "resumes a video later when its offset keeps being refused",
+      "request": "video",
+      "attempt": 0,
+      "answer": {
+        "status": 409
+      },
+      "expected": {
+        "outcome": "retry",
+        "delay_seconds": 30
+      }
+    },
+    {
+      "name": "waits the Retry-After of a 429 on a video",
+      "request": "video",
+      "attempt": 0,
+      "answer": {
+        "status": 429,
+        "retry_after_seconds": 90
+      },
+      "expected": {
+        "outcome": "retry",
+        "delay_seconds": 90,
+        "rate_limited": true
+      }
+    },
+    {
+      "name": "drops a video whose signature expired",
+      "request": "video",
+      "attempt": 0,
+      "answer": {
+        "status": 403
+      },
+      "expected": {
+        "outcome": "dropped"
+      }
+    },
+    {
+      "name": "drops a video the back office deleted",
+      "request": "video",
+      "attempt": 0,
+      "answer": {
+        "status": 404
+      },
+      "expected": {
+        "outcome": "dropped"
+      }
+    },
+    {
+      "name": "drops a video sent without the tus version",
+      "request": "video",
+      "attempt": 0,
+      "answer": {
+        "status": 412
+      },
+      "expected": {
+        "outcome": "dropped"
+      }
+    },
+    {
+      "name": "drops a video whose chunk is too large",
+      "request": "video",
+      "attempt": 0,
+      "answer": {
+        "status": 413
+      },
+      "expected": {
+        "outcome": "dropped"
+      }
+    },
+    {
+      "name": "drops a video sent with another content type",
+      "request": "video",
+      "attempt": 0,
+      "answer": {
+        "status": 415
+      },
+      "expected": {
+        "outcome": "dropped"
+      }
+    },
+    {
+      "name": "drops a video whose first chunk is not of its type",
+      "request": "video",
+      "attempt": 0,
+      "answer": {
+        "status": 422
+      },
+      "expected": {
+        "outcome": "dropped"
+      }
+    }
+  ]
+}

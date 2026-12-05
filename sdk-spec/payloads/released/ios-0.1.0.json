@@ -1,0 +1,48 @@
+{
+  "context": {
+    "app_installed_at": "2026-12-04T14:46:08+01:00",
+    "app_started_at": "2026-12-04T14:46:08+01:00",
+    "app_updated_at": "2026-12-04T14:46:07+01:00",
+    "app_version": "1.0",
+    "battery_percent": null,
+    "build_number": "1",
+    "device_model": "iPhone 17 Pro",
+    "free_disk_mb": 27596,
+    "free_ram_mb": 506,
+    "installation_id": "9b8467fb-e176-4f97-a615-a20161aff745",
+    "locale": "fr-FR",
+    "os_version": "iOS 26.5",
+    "platform": "ios",
+    "sdk": "ios/0.1.0",
+    "total_disk_mb": 1902788,
+    "total_ram_mb": 65536
+  },
+  "created_at": "2026-12-04T14:48:02+01:00",
+  "description": "I tapped Pay and the payment failed.",
+  "diagnostics": {
+    "crashed_previous_run": null,
+    "errors": [
+      {
+        "at": "2026-12-04T14:46:08+01:00",
+        "message": "Error Domain=NSURLErrorDomain Code=-1009 \"(null)\"",
+        "stacktrace": "0   HeardfixExample.debug.dylib         0x0000000102effb98 $s8HeardfixAAC11recordError_10stacktraceys0C0_p_SStFfA0_ + 36\n1   HeardfixExample.debug.dylib         0x0000000102eff5b8 $s15HeardfixExample0B3AppV23recordSampleDiagnostics33_6644997B27B5D39052247638613EEE8ELLyyFZ + 372\n2   HeardfixExample.debug.dylib         0x0000000102efe554 $s15HeardfixExample0B3AppVACycfC + 2484\n3   HeardfixExample.debug.dylib         0x0000000102f00f0c $s15HeardfixExample0B3AppV7SwiftUI0C0AadEPxycfCTW + 12\n4   SwiftUI                             0x00000001d2c5f084 $s7SwiftUI3AppPAAE4mainyyFZ + 132\n5   HeardfixExample.debug.dylib         0x0000000102f00ee0 $s15HeardfixExample0B3AppV5$mainyyFZ + 40\n6   HeardfixExample.debug.dylib         0x0000000102f06020 __debug_main_executable_dylib_entry_point + 12\n7   dyld                                0x000000010241b0e4 start_sim + 20\n8   ???                                 0x00000001022efe00 0x0 + 4331601408",
+        "type": "NSError"
+      }
+    ],
+    "logs": [
+      {
+        "at": "2026-12-04T14:46:08+01:00",
+        "level": "info",
+        "message": "Cart opened"
+      }
+    ],
+    "sentry_event_ids": [
+      "a1b2c3d4e5f60718293a4b5c6d7e8f90"
+    ]
+  },
+  "email": "camille@example.com",
+  "id": "74258301-c4bf-4488-afb4-8c003563fb33",
+  "kind": "bug",
+  "title": "The payment failed",
+  "trigger": "button"
+}

@@ -1,0 +1,84 @@
+{
+  "done_bug_title": {
+    "sdks": [
+      "flutter",
+      "web",
+      "android",
+      "ios"
+    ],
+    "en": "Fixed!",
+    "fr": "C'est corrigé !"
+  },
+  "done_feature_title": {
+    "sdks": [
+      "flutter",
+      "web",
+      "android",
+      "ios"
+    ],
+    "en": "It is here!",
+    "fr": "C'est disponible !"
+  },
+  "done_dismiss": {
+    "sdks": [
+      "flutter",
+      "web",
+      "android",
+      "ios"
+    ],
+    "en": "Great",
+    "fr": "Super"
+  },
+  "done_bug_message_mobile": {
+    "sdks": [
+      "flutter",
+      "android",
+      "ios"
+    ],
+    "en": "Thanks for reporting it! The problem is fixed in the latest version of the app: update it to get the fix, if you have not already.",
+    "fr": "Merci de l'avoir signalé ! Le problème est corrigé dans la dernière version de l'app : si ce n'est pas déjà fait, mettez-la à jour pour en profiter."
+  },
+  "done_feature_message_mobile": {
+    "sdks": [
+      "flutter",
+      "android",
+      "ios"
+    ],
+    "en": "Thanks for the idea! Your suggestion is available in the latest version of the app: update it to try it, if you have not already.",
+    "fr": "Merci pour l'idée ! Votre suggestion est disponible dans la dernière version de l'app : si ce n'est pas déjà fait, mettez-la à jour pour l'essayer."
+  },
+  "done_bug_message_web": {
+    "sdks": [
+      "web"
+    ],
+    "en": "Thanks for reporting it! The problem is fixed.",
+    "fr": "Merci de l'avoir signalé ! Le problème est corrigé."
+  },
+  "done_feature_message_web": {
+    "sdks": [
+      "web"
+    ],
+    "en": "Thanks for the idea! Your suggestion is available.",
+    "fr": "Merci pour l'idée ! Votre suggestion est disponible."
+  },
+  "several_done_title": {
+    "sdks": [
+      "flutter",
+      "web",
+      "android",
+      "ios"
+    ],
+    "en": "Good news!",
+    "fr": "Bonne nouvelle !"
+  },
+  "too_many_reports": {
+    "sdks": [
+      "flutter",
+      "web",
+      "android",
+      "ios"
+    ],
+    "en": "Too many reports; contact the developer of the site.",
+    "fr": "Trop de signalements ; contactez le développeur du site."
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "id": "ecaf7789-2e2c-4ab3-bf08-cda25459eee1",
+  "kind": "bug",
+  "title": "The payment failed",
+  "description": "I tapped Pay and the payment failed.",
+  "email": "camille@example.com",
+  "created_at": "2026-12-04T11:28:36+01:00",
+  "trigger": "button",
+  "context": {
+    "app_version": "1.0",
+    "build_number": "1",
+    "platform": "android",
+    "os_version": "Android 15",
+    "device_model": "unknown Android SDK built for arm64",
+    "locale": "en-US",
+    "installation_id": "d8167d4a-e64b-4e97-8c2a-bc6587015885",
+    "battery_percent": 100,
+    "free_ram_mb": 1344,
+    "total_ram_mb": 2472,
+    "free_disk_mb": 7190,
+    "total_disk_mb": 7917,
+    "app_installed_at": "2026-12-04T11:28:09+01:00",
+    "app_updated_at": "2026-12-04T11:28:09+01:00",
+    "app_started_at": "2026-12-04T11:28:10+01:00",
+    "sdk": "android/0.1.0"
+  },
+  "diagnostics": {
+    "logs": [
+      {
+        "at": "2026-12-04T11:28:10+01:00",
+        "level": "info",
+        "message": "Cart opened"
+      }
+    ],
+    "errors": [
+      {
+        "at": "2026-12-04T11:28:10+01:00",
+        "type": "UnknownHostException",
+        "message": "Unable to resolve host",
+        "stacktrace": "java.net.UnknownHostException: Unable to resolve host\n\tat fr.heardfix.example.MainActivity.recordSampleDiagnostics(MainActivity.kt:66)\n\tat fr.heardfix.example.MainActivity.onCreate(MainActivity.kt:57)\n\tat android.app.Activity.performCreate(Activity.java:9002)\n\tat android.app.Activity.performCreate(Activity.java:8980)\n\tat android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1526)\n\tat android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4030)\n\tat android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:4235)\n\tat android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:112)\n\tat android.app.servertransaction.TransactionExecutor.executeNonLifecycleItem(TransactionExecutor.java:174)\n\tat android.app.servertransaction.TransactionExecutor.executeTransactionItems(TransactionExecutor.java:109)\n\tat android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:81)\n\tat android.app.ActivityThread$H.handleMessage(ActivityThread.java:2636)\n\tat android.os.Handler.dispatchMessage(Handler.java:107)\n\tat android.os.Looper.loopOnce(Looper.java:232)\n\tat android.os.Looper.loop(Looper.java:317)\n\tat android.app.ActivityThread.main(ActivityThread.java:8705)\n\tat java.lang.reflect.Method.invoke(Native Method)\n\tat com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:580)\n\tat com.android.internal.os.ZygoteInit.main(ZygoteInit.java:886)\n"
+      }
+    ],
+    "sentry_event_ids": [
+      "a1b2c3d4e5f60718293a4b5c6d7e8f90"
+    ],
+    "crashed_previous_run": false
+  }
+}

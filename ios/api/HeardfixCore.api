@@ -1,0 +1,169 @@
+struct HeardfixCore.Authentication
+HeardfixCore.Authentication conforms to Sendable
+var HeardfixCore.Authentication.appCheckToken: (() async -> Swift.String?)? { get set }
+constructor HeardfixCore.Authentication.init(requestHeaders: (() async -> [Swift.String : Swift.String])? = default, appCheckToken: (() async -> Swift.String?)? = default) -> HeardfixCore.Authentication
+var HeardfixCore.Authentication.requestHeaders: (() async -> [Swift.String : Swift.String])? { get set }
+typealias HeardfixCore.BytesSentListener = (Swift.Int64, Swift.Int64) -> Swift.Void
+struct HeardfixCore.CapturedError
+HeardfixCore.CapturedError conforms to Equatable
+HeardfixCore.CapturedError conforms to Sendable
+var HeardfixCore.CapturedError.at: FoundationEssentials.Date { get set }
+constructor HeardfixCore.CapturedError.init(at: FoundationEssentials.Date, type: Swift.String, message: Swift.String, stacktrace: Swift.String) -> HeardfixCore.CapturedError
+var HeardfixCore.CapturedError.message: Swift.String { get set }
+var HeardfixCore.CapturedError.stacktrace: Swift.String { get set }
+var HeardfixCore.CapturedError.type: Swift.String { get set }
+struct HeardfixCore.DeviceContext
+HeardfixCore.DeviceContext conforms to Equatable
+HeardfixCore.DeviceContext conforms to Sendable
+var HeardfixCore.DeviceContext.appVersion: Swift.String { get set }
+var HeardfixCore.DeviceContext.batteryPercent: Swift.Int? { get set }
+var HeardfixCore.DeviceContext.buildNumber: Swift.String { get set }
+var HeardfixCore.DeviceContext.deviceModel: Swift.String { get set }
+var HeardfixCore.DeviceContext.freeDiskMb: Swift.Int? { get set }
+var HeardfixCore.DeviceContext.freeRamMb: Swift.Int? { get set }
+constructor HeardfixCore.DeviceContext.init(appVersion: Swift.String, buildNumber: Swift.String, platform: Swift.String, osVersion: Swift.String, deviceModel: Swift.String, locale: Swift.String, installationId: Swift.String, batteryPercent: Swift.Int? = default, freeRamMb: Swift.Int? = default, totalRamMb: Swift.Int? = default, freeDiskMb: Swift.Int? = default, totalDiskMb: Swift.Int? = default, installedAt: Swift.String? = default, updatedAt: Swift.String? = default, startedAt: Swift.String? = default) -> HeardfixCore.DeviceContext
+var HeardfixCore.DeviceContext.installationId: Swift.String { get set }
+var HeardfixCore.DeviceContext.installedAt: Swift.String? { get set }
+var HeardfixCore.DeviceContext.locale: Swift.String { get set }
+var HeardfixCore.DeviceContext.osVersion: Swift.String { get set }
+var HeardfixCore.DeviceContext.platform: Swift.String { get set }
+var HeardfixCore.DeviceContext.startedAt: Swift.String? { get set }
+var HeardfixCore.DeviceContext.totalDiskMb: Swift.Int? { get set }
+var HeardfixCore.DeviceContext.totalRamMb: Swift.Int? { get set }
+var HeardfixCore.DeviceContext.updatedAt: Swift.String? { get set }
+struct HeardfixCore.Diagnostics
+HeardfixCore.Diagnostics conforms to Equatable
+HeardfixCore.Diagnostics conforms to Sendable
+var HeardfixCore.Diagnostics.crashedPreviousRun: Swift.Bool? { get set }
+var HeardfixCore.Diagnostics.errors: [HeardfixCore.CapturedError] { get set }
+constructor HeardfixCore.Diagnostics.init(logs: [HeardfixCore.LogEntry] = default, errors: [HeardfixCore.CapturedError] = default, sentryEventIds: [Swift.String] = default, crashedPreviousRun: Swift.Bool? = default) -> HeardfixCore.Diagnostics
+var HeardfixCore.Diagnostics.logs: [HeardfixCore.LogEntry] { get set }
+var HeardfixCore.Diagnostics.sentryEventIds: [Swift.String] { get set }
+struct HeardfixCore.DoneTopic
+HeardfixCore.DoneTopic conforms to Equatable
+HeardfixCore.DoneTopic conforms to Identifiable
+HeardfixCore.DoneTopic conforms to Sendable
+var HeardfixCore.DoneTopic.description: Swift.String? { get set }
+var HeardfixCore.DoneTopic.id: Swift.Int64 { get set }
+constructor HeardfixCore.DoneTopic.init(id: Swift.Int64, kind: HeardfixCore.ReportKind, title: Swift.String? = default, description: Swift.String? = default) -> HeardfixCore.DoneTopic
+var HeardfixCore.DoneTopic.kind: HeardfixCore.ReportKind { get set }
+var HeardfixCore.DoneTopic.title: Swift.String? { get set }
+struct HeardfixCore.HTTPRequest
+HeardfixCore.HTTPRequest conforms to Equatable
+HeardfixCore.HTTPRequest conforms to Sendable
+struct HeardfixCore.HTTPRequest.Timeouts
+HeardfixCore.HTTPRequest.Timeouts conforms to Equatable
+HeardfixCore.HTTPRequest.Timeouts conforms to Sendable
+var HeardfixCore.HTTPRequest.Timeouts.answerSeconds: Swift.Int { get set }
+constructor HeardfixCore.HTTPRequest.Timeouts.init(stalledAfterSeconds: Swift.Int, answerSeconds: Swift.Int) -> HeardfixCore.HTTPRequest.Timeouts
+var HeardfixCore.HTTPRequest.Timeouts.stalledAfterSeconds: Swift.Int { get set }
+var HeardfixCore.HTTPRequest.body: FoundationEssentials.Data? { get set }
+var HeardfixCore.HTTPRequest.headers: [Swift.String : Swift.String] { get set }
+constructor HeardfixCore.HTTPRequest.init(method: Swift.String, url: FoundationEssentials.URL, headers: [Swift.String : Swift.String] = default, body: FoundationEssentials.Data? = default, timeouts: HeardfixCore.HTTPRequest.Timeouts) -> HeardfixCore.HTTPRequest
+var HeardfixCore.HTTPRequest.method: Swift.String { get set }
+var HeardfixCore.HTTPRequest.timeouts: HeardfixCore.HTTPRequest.Timeouts { get set }
+var HeardfixCore.HTTPRequest.url: FoundationEssentials.URL { get set }
+struct HeardfixCore.HTTPResponse
+HeardfixCore.HTTPResponse conforms to Equatable
+HeardfixCore.HTTPResponse conforms to Sendable
+var HeardfixCore.HTTPResponse.body: FoundationEssentials.Data { get set }
+func HeardfixCore.HTTPResponse.header(_: Swift.String) -> Swift.String?
+var HeardfixCore.HTTPResponse.headers: [Swift.String : Swift.String] { get set }
+constructor HeardfixCore.HTTPResponse.init(statusCode: Swift.Int, headers: [Swift.String : Swift.String] = default, body: FoundationEssentials.Data = default) -> HeardfixCore.HTTPResponse
+var HeardfixCore.HTTPResponse.statusCode: Swift.Int { get set }
+enum HeardfixCore.HTTPStatus
+static let HeardfixCore.HTTPStatus.conflict: Swift.Int { get }
+static let HeardfixCore.HTTPStatus.created: Swift.Int { get }
+static let HeardfixCore.HTTPStatus.firstServerError: Swift.Int { get }
+static let HeardfixCore.HTTPStatus.forbidden: Swift.Int { get }
+static let HeardfixCore.HTTPStatus.noContent: Swift.Int { get }
+static let HeardfixCore.HTTPStatus.notFound: Swift.Int { get }
+static let HeardfixCore.HTTPStatus.ok: Swift.Int { get }
+static let HeardfixCore.HTTPStatus.payloadTooLarge: Swift.Int { get }
+static let HeardfixCore.HTTPStatus.paymentRequired: Swift.Int { get }
+static let HeardfixCore.HTTPStatus.preconditionFailed: Swift.Int { get }
+static let HeardfixCore.HTTPStatus.tooManyRequests: Swift.Int { get }
+static let HeardfixCore.HTTPStatus.unauthorized: Swift.Int { get }
+protocol HeardfixCore.HTTPTransport<Self : Swift.Sendable>
+HeardfixCore.HTTPTransport conforms to Sendable
+throws func HeardfixCore.HTTPTransport.send(_: HeardfixCore.HTTPRequest, onBytesSent: HeardfixCore.BytesSentListener?) -> HeardfixCore.HTTPResponse<Self where Self : HeardfixCore.HTTPTransport>
+struct HeardfixCore.LogEntry
+HeardfixCore.LogEntry conforms to Equatable
+HeardfixCore.LogEntry conforms to Sendable
+var HeardfixCore.LogEntry.at: FoundationEssentials.Date { get set }
+constructor HeardfixCore.LogEntry.init(at: FoundationEssentials.Date, level: HeardfixCore.LogLevel, message: Swift.String) -> HeardfixCore.LogEntry
+var HeardfixCore.LogEntry.level: HeardfixCore.LogLevel { get set }
+var HeardfixCore.LogEntry.message: Swift.String { get set }
+enum HeardfixCore.LogLevel: String
+HeardfixCore.LogLevel conforms to CaseIterable
+HeardfixCore.LogLevel conforms to Equatable
+HeardfixCore.LogLevel conforms to Hashable
+HeardfixCore.LogLevel conforms to RawRepresentable
+HeardfixCore.LogLevel conforms to Sendable
+enumelement HeardfixCore.LogLevel.debug: (HeardfixCore.LogLevel.Type) -> HeardfixCore.LogLevel
+enumelement HeardfixCore.LogLevel.error: (HeardfixCore.LogLevel.Type) -> HeardfixCore.LogLevel
+enumelement HeardfixCore.LogLevel.info: (HeardfixCore.LogLevel.Type) -> HeardfixCore.LogLevel
+enumelement HeardfixCore.LogLevel.warning: (HeardfixCore.LogLevel.Type) -> HeardfixCore.LogLevel
+struct HeardfixCore.Report
+HeardfixCore.Report conforms to Equatable
+HeardfixCore.Report conforms to Sendable
+var HeardfixCore.Report.context: HeardfixCore.DeviceContext { get set }
+var HeardfixCore.Report.createdAt: FoundationEssentials.Date { get set }
+var HeardfixCore.Report.description: Swift.String { get set }
+var HeardfixCore.Report.diagnostics: HeardfixCore.Diagnostics { get set }
+var HeardfixCore.Report.email: Swift.String? { get set }
+var HeardfixCore.Report.id: Swift.String { get set }
+constructor HeardfixCore.Report.init(id: Swift.String, kind: HeardfixCore.ReportKind, title: Swift.String, description: Swift.String, email: Swift.String?, createdAt: FoundationEssentials.Date, trigger: HeardfixCore.ReportTrigger, context: HeardfixCore.DeviceContext, diagnostics: HeardfixCore.Diagnostics, video: HeardfixCore.ReportVideo? = default) -> HeardfixCore.Report
+var HeardfixCore.Report.kind: HeardfixCore.ReportKind { get set }
+var HeardfixCore.Report.title: Swift.String { get set }
+var HeardfixCore.Report.trigger: HeardfixCore.ReportTrigger { get set }
+var HeardfixCore.Report.video: HeardfixCore.ReportVideo? { get set }
+struct HeardfixCore.ReportAttachment
+HeardfixCore.ReportAttachment conforms to Equatable
+HeardfixCore.ReportAttachment conforms to Sendable
+var HeardfixCore.ReportAttachment.data: FoundationEssentials.Data { get set }
+var HeardfixCore.ReportAttachment.fileExtension: Swift.String { get set }
+constructor HeardfixCore.ReportAttachment.init(data: FoundationEssentials.Data, fileExtension: Swift.String) -> HeardfixCore.ReportAttachment
+enum HeardfixCore.ReportFormRules
+static func HeardfixCore.ReportFormRules.isValidDescription(_: Swift.String) -> Swift.Bool
+static func HeardfixCore.ReportFormRules.isValidEmail(_: Swift.String) -> Swift.Bool
+static func HeardfixCore.ReportFormRules.isValidTitle(_: Swift.String) -> Swift.Bool
+enum HeardfixCore.ReportKind: String
+HeardfixCore.ReportKind conforms to CaseIterable
+HeardfixCore.ReportKind conforms to Equatable
+HeardfixCore.ReportKind conforms to Hashable
+HeardfixCore.ReportKind conforms to RawRepresentable
+HeardfixCore.ReportKind conforms to Sendable
+enumelement HeardfixCore.ReportKind.bug: (HeardfixCore.ReportKind.Type) -> HeardfixCore.ReportKind
+enumelement HeardfixCore.ReportKind.feature: (HeardfixCore.ReportKind.Type) -> HeardfixCore.ReportKind
+enum HeardfixCore.ReportTrigger: String
+HeardfixCore.ReportTrigger conforms to Equatable
+HeardfixCore.ReportTrigger conforms to Hashable
+HeardfixCore.ReportTrigger conforms to RawRepresentable
+HeardfixCore.ReportTrigger conforms to Sendable
+enumelement HeardfixCore.ReportTrigger.button: (HeardfixCore.ReportTrigger.Type) -> HeardfixCore.ReportTrigger
+enumelement HeardfixCore.ReportTrigger.shake: (HeardfixCore.ReportTrigger.Type) -> HeardfixCore.ReportTrigger
+struct HeardfixCore.ReportVideo
+HeardfixCore.ReportVideo conforms to Equatable
+HeardfixCore.ReportVideo conforms to Sendable
+var HeardfixCore.ReportVideo.durationMilliseconds: Swift.Int { get set }
+constructor HeardfixCore.ReportVideo.init(path: Swift.String, sizeBytes: Swift.Int, durationMilliseconds: Swift.Int) -> HeardfixCore.ReportVideo
+var HeardfixCore.ReportVideo.path: Swift.String { get set }
+var HeardfixCore.ReportVideo.sizeBytes: Swift.Int { get set }
+@Final class HeardfixCore.ShakeGate
+HeardfixCore.ShakeGate conforms to Sendable
+@Final func HeardfixCore.ShakeGate.blockScreen() -> ()
+@Final var HeardfixCore.ShakeGate.isEnabled: Swift.Bool { get }
+@Final func HeardfixCore.ShakeGate.setEnabled(_: Swift.Bool) -> ()
+@Final func HeardfixCore.ShakeGate.unblockScreen() -> ()
+enum HeardfixCore.SubmissionStatus: String
+HeardfixCore.SubmissionStatus conforms to Equatable
+HeardfixCore.SubmissionStatus conforms to Hashable
+HeardfixCore.SubmissionStatus conforms to RawRepresentable
+HeardfixCore.SubmissionStatus conforms to Sendable
+enumelement HeardfixCore.SubmissionStatus.failed: (HeardfixCore.SubmissionStatus.Type) -> HeardfixCore.SubmissionStatus
+enumelement HeardfixCore.SubmissionStatus.notAccepted: (HeardfixCore.SubmissionStatus.Type) -> HeardfixCore.SubmissionStatus
+enumelement HeardfixCore.SubmissionStatus.queued: (HeardfixCore.SubmissionStatus.Type) -> HeardfixCore.SubmissionStatus
+enumelement HeardfixCore.SubmissionStatus.rateLimited: (HeardfixCore.SubmissionStatus.Type) -> HeardfixCore.SubmissionStatus
+enumelement HeardfixCore.SubmissionStatus.receptionCeiling: (HeardfixCore.SubmissionStatus.Type) -> HeardfixCore.SubmissionStatus
+enumelement HeardfixCore.SubmissionStatus.sent: (HeardfixCore.SubmissionStatus.Type) -> HeardfixCore.SubmissionStatus

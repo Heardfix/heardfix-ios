@@ -1,0 +1,170 @@
+{
+  "rule": "How the photo editor of an SDK measures and hides, in pixels of the original photo. `sizes`: the block of a mask, the three widths of a stroke and the size of a text follow the shorter side of the photo. `area`: the area between two points the user dragged, kept inside `bounds`, each corner rounded to a whole pixel. `eraser`: whether a point touches a stroke, `tolerance` around its line. `mask`: the blocks a mask hides its area under, each of one opaque color, the integer part of the average of the original pixels it covers; the photo is `background`, then each of `rects` painted over it in order, and its block follows `sizes`. A rectangle is `[left, top, right, bottom]`, a point `[x, y]`, a color `[red, green, blue]`.",
+  "cases": [
+    {
+      "name": "keeps the smallest sizes on a small photo",
+      "check": "sizes",
+      "photo": [400, 300],
+      "mask_block": 12,
+      "stroke": { "thin": 3, "medium": 6, "thick": 12 },
+      "text": 16
+    },
+    {
+      "name": "sizes a phone screenshot by its width",
+      "check": "sizes",
+      "photo": [1080, 2400],
+      "mask_block": 27,
+      "stroke": { "thin": 7, "medium": 14, "thick": 28 },
+      "text": 49
+    },
+    {
+      "name": "rounds a half up",
+      "check": "sizes",
+      "photo": [1500, 2000],
+      "mask_block": 38,
+      "stroke": { "thin": 10, "medium": 20, "thick": 40 },
+      "text": 68
+    },
+    {
+      "name": "sizes a large photo",
+      "check": "sizes",
+      "photo": [4000, 3000],
+      "mask_block": 75,
+      "stroke": { "thin": 20, "medium": 40, "thick": 80 },
+      "text": 136
+    },
+    {
+      "name": "keeps an area dragged from its bottom right corner",
+      "check": "area",
+      "start": [300, 200],
+      "end": [100, 50],
+      "bounds": [0, 0, 400, 300],
+      "area": [100, 50, 300, 200]
+    },
+    {
+      "name": "keeps the area inside the photo",
+      "check": "area",
+      "start": [-20, 250],
+      "end": [450, 320],
+      "bounds": [0, 0, 400, 300],
+      "area": [0, 250, 400, 300]
+    },
+    {
+      "name": "keeps the area inside the crop",
+      "check": "area",
+      "start": [40, 60],
+      "end": [100, 100],
+      "bounds": [50, 50, 250, 200],
+      "area": [50, 60, 100, 100]
+    },
+    {
+      "name": "rounds the corners to whole pixels",
+      "check": "area",
+      "start": [10.4, 20.6],
+      "end": [30.4, 40.6],
+      "bounds": [0, 0, 400, 300],
+      "area": [10, 21, 30, 41]
+    },
+    {
+      "name": "touches a stroke at half its width plus the tolerance",
+      "check": "eraser",
+      "stroke": { "width": 6, "points": [[0, 0], [100, 0]] },
+      "point": [50, 5],
+      "tolerance": 2,
+      "touches": true
+    },
+    {
+      "name": "misses a stroke beyond half its width plus the tolerance",
+      "check": "eraser",
+      "stroke": { "width": 6, "points": [[0, 0], [100, 0]] },
+      "point": [50, 6],
+      "tolerance": 2,
+      "touches": false
+    },
+    {
+      "name": "touches a stroke around its end",
+      "check": "eraser",
+      "stroke": { "width": 6, "points": [[0, 0], [100, 0]] },
+      "point": [105, 0],
+      "tolerance": 2,
+      "touches": true
+    },
+    {
+      "name": "measures from the nearest segment",
+      "check": "eraser",
+      "stroke": { "width": 4, "points": [[0, 0], [100, 0], [100, 100]] },
+      "point": [103, 60],
+      "tolerance": 1,
+      "touches": true
+    },
+    {
+      "name": "touches a dot within its radius",
+      "check": "eraser",
+      "stroke": { "width": 4, "points": [[10, 10]] },
+      "point": [12, 10],
+      "tolerance": 0,
+      "touches": true
+    },
+    {
+      "name": "misses a dot beyond its radius",
+      "check": "eraser",
+      "stroke": { "width": 4, "points": [[10, 10]] },
+      "point": [13, 10],
+      "tolerance": 0,
+      "touches": false
+    },
+    {
+      "name": "averages the original pixels a block covers",
+      "check": "mask",
+      "photo": [24, 24],
+      "background": [200, 100, 50],
+      "rects": [{ "rect": [0, 0, 12, 24], "color": [0, 0, 0] }],
+      "area": [6, 0, 18, 12],
+      "blocks": [{ "cell": [6, 0, 18, 12], "color": [100, 50, 25] }]
+    },
+    {
+      "name": "keeps the integer part of the average",
+      "check": "mask",
+      "photo": [24, 24],
+      "background": [255, 255, 255],
+      "rects": [{ "rect": [0, 0, 12, 24], "color": [0, 0, 0] }],
+      "area": [6, 0, 18, 12],
+      "blocks": [{ "cell": [6, 0, 18, 12], "color": [127, 127, 127] }]
+    },
+    {
+      "name": "hides each block under a color of its own",
+      "check": "mask",
+      "photo": [24, 24],
+      "background": [255, 255, 255],
+      "rects": [{ "rect": [0, 0, 12, 24], "color": [0, 0, 0] }],
+      "area": [0, 0, 24, 12],
+      "blocks": [
+        { "cell": [0, 0, 12, 12], "color": [0, 0, 0] },
+        { "cell": [12, 0, 24, 12], "color": [255, 255, 255] }
+      ]
+    },
+    {
+      "name": "gives the last block of a row or a column what is left",
+      "check": "mask",
+      "photo": [24, 40],
+      "background": [10, 20, 30],
+      "rects": [{ "rect": [0, 24, 24, 40], "color": [70, 80, 90] }],
+      "area": [0, 0, 24, 30],
+      "blocks": [
+        { "cell": [0, 0, 12, 12], "color": [10, 20, 30] },
+        { "cell": [12, 0, 24, 12], "color": [10, 20, 30] },
+        { "cell": [0, 12, 12, 30], "color": [30, 40, 50] },
+        { "cell": [12, 12, 24, 30], "color": [30, 40, 50] }
+      ]
+    },
+    {
+      "name": "hides an area smaller than a block under one block",
+      "check": "mask",
+      "photo": [24, 24],
+      "background": [10, 20, 30],
+      "rects": [{ "rect": [4, 2, 8, 5], "color": [110, 120, 130] }],
+      "area": [2, 2, 8, 5],
+      "blocks": [{ "cell": [2, 2, 8, 5], "color": [76, 86, 96] }]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "rule": "How the back office answers the requests of the SDKs, by situation: the fake back office of the SDK tests answers the same. `<string>` stands for any text, `<url>` for an address, `<seconds>` for a whole number of seconds. A scenario without `body` leaves the body unchecked.",
+  "scenarios": {
+    "received": {
+      "when": "POST /api/heardfix/v1/reports with payloads/android.json",
+      "status": 201,
+      "body": {
+        "id": "6f1c2a4e-1b2c-4d5e-8f90-123456789abc",
+        "status": "received"
+      }
+    },
+    "received_again": {
+      "when": "the same report, sent again",
+      "status": 200,
+      "body": {
+        "id": "6f1c2a4e-1b2c-4d5e-8f90-123456789abc",
+        "status": "received"
+      }
+    },
+    "received_with_video": {
+      "when": "POST /api/heardfix/v1/reports with payloads/ios.json, which declares a video",
+      "status": 201,
+      "body": {
+        "id": "3a8d5f20-7c4b-4e19-9b6a-2d0e8f1c4a57",
+        "status": "received",
+        "video_upload_url": "<url>"
+      }
+    },
+    "invalid": {
+      "when": "a report whose title has 2 characters",
+      "status": 422,
+      "body": {
+        "message": "<string>",
+        "errors": {
+          "title": [
+            "<string>"
+          ]
+        }
+      }
+    },
+    "authentication_refused": {
+      "when": "a report no authentication method of the app accepts",
+      "status": 401,
+      "body": {
+        "message": "<string>"
+      }
+    },
+    "unknown_app_key": {
+      "when": "a report with an app key the back office does not know",
+      "status": 404,
+      "body": {
+        "message": "<string>"
+      }
+    },
+    "attachment_too_large": {
+      "when": "a report with an image over 10 MB",
+      "status": 413
+    },
+    "rate_limited": {
+      "when": "the 6th report of an installation within the hour",
+      "status": 429,
+      "headers": {
+        "Retry-After": "<seconds>"
+      },
+      "body": {
+        "message": "<string>"
+      }
+    },
+    "reception_ceiling_free_plan": {
+      "when": "a report past the reception ceiling of an organization on the Free plan",
+      "status": 402,
+      "body": {
+        "message": "<string>",
+        "code": "reception_ceiling"
+      }
+    },
+    "reception_ceiling_paid_plan": {
+      "when": "a report past the reception ceiling of an organization on a paid plan",
+      "status": 429,
+      "headers": {
+        "Retry-After": "<seconds>"
+      },
+      "body": {
+        "message": "<string>",
+        "code": "reception_ceiling"
+      }
+    },
+    "storage_ceiling": {
+      "when": "a report past the storage ceiling of the organization",
+      "status": 402,
+      "body": {
+        "message": "<string>",
+        "code": "storage_ceiling"
+      }
+    },
+    "status": {
+      "when": "POST /api/heardfix/v1/reports/status with the id of payloads/android.json, received, and 0d9e8f7a-6b5c-4d3e-8f21-0a9b8c7d6e5f, never sent, to an app without a roadmap",
+      "status": 200,
+      "body": {
+        "reports": {
+          "6f1c2a4e-1b2c-4d5e-8f90-123456789abc": {
+            "done_topics": []
+          }
+        },
+        "unknown": [
+          "0d9e8f7a-6b5c-4d3e-8f21-0a9b8c7d6e5f"
+        ],
+        "roadmap_url": null
+      }
+    }
+  }
+}
